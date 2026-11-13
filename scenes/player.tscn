@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cahhh3s0abf1e"]
+
+[ext_resource type="Texture2D" uid="uid://dhuru2741i7ga" path="res://assets/Teru.png" id="1_3vyb7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g2els"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(0, 0, 20, 20)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_te1vi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g2els")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u342j"]
+size = Vector2(5, 14)
+
+[node name="Player" type="CharacterBody2D" unique_id=706871279]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1014868409]
+sprite_frames = SubResource("SpriteFrames_te1vi")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1293809840]
+position = Vector2(0.5, 2)
+shape = SubResource("RectangleShape2D_u342j")
