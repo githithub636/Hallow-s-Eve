@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bk2q1gn1xiahe"]
+
+[ext_resource type="Texture2D" uid="uid://cwswmkp1kajiv" path="res://assets/Light2.png" id="1_8jje3"]
+
+[sub_resource type="GDScript" id="GDScript_dpppr"]
+script/source = "extends PointLight2D
+
+var yolo: Vector2 = Vector2(100,0)
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	var tween := create_tween()
+	tween.set_trans(Tween.TRANS_CUBIC)
+	tween.tween_property(self,\"rotation\", 1.5708 , 2)
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[node name="PointLight2D" type="PointLight2D" unique_id=891088532]
+blend_mode = 2
+texture = ExtResource("1_8jje3")
+script = SubResource("GDScript_dpppr")
