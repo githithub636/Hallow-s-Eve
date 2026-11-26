@@ -8,7 +8,7 @@ script/source = "extends CharacterBody2D
 
 var direction: Vector2 =  Vector2.ZERO
 
-@export var speed: float = 200
+@export var speed: float = 150
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -22,6 +22,11 @@ func _process(delta: float) -> void:
 	direction.y = Input.get_axis(\"up\",\"down\")
 	if direction != Vector2.ZERO:
 		direction = direction.normalized()
+	
+	if Input.is_action_pressed(\"shift\"):
+		speed = 200
+	else:
+		speed = 150
 	
 	velocity = direction * speed
 	move_and_slide()
@@ -45,6 +50,9 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u342j"]
 size = Vector2(5, 14)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_te1vi"]
+radius = 31.06445
+
 [node name="Player" type="CharacterBody2D" unique_id=706871279]
 script = SubResource("GDScript_r6nbv")
 
@@ -55,3 +63,9 @@ metadata/_edit_lock_ = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1293809840]
 position = Vector2(0.5, 2)
 shape = SubResource("RectangleShape2D_u342j")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=144146597]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1011238516]
+position = Vector2(0, 42)
+shape = SubResource("CircleShape2D_te1vi")
