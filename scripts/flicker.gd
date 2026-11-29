@@ -2,19 +2,19 @@
 extends CharacterBody2D
 
 
-@onready var player = $"../Player"
+
 
 @export var speed: float = 200.0
 @export var arrival_threshold: float = 4.0
 
-var target_pos = player.get_random_follow_point()
 
-
+@export var player: Node2D
 # Called when the node enters the scene tree for the first time.
 	
-	
+var target_pos = player.follow_point
 
-
+func _ready() -> void:
+	print(player.follow_point)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

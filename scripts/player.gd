@@ -7,16 +7,8 @@ var direction: Vector2 =  Vector2.ZERO
 
 @export var speed: float = 150
 
-@export var target_node: CharacterBody2D # You can also specify the exact type, like Sprite2D or CharacterBody2D
 
-func _ready():
-	if target_node:
-		target_node.get_random_follow_point()
-# Called when the node enters the scene tree for the first time.
-
-
-
-func get_random_follow_point() -> Vector2:
+func follow_point() -> Vector2:
 	var collision: CollisionShape2D = follow_area.get_node("CollisionShape2D")
 	var circle := collision.shape as CircleShape2D
 	var angle := randf() * TAU
@@ -36,7 +28,7 @@ func _process(delta: float) -> void:
 	
 	if Input.is_action_pressed("shift"):
 		speed = 200
-		print(get_random_follow_point())
+	
 	else:
 		speed = 150
 	
