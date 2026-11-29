@@ -300,5 +300,4 @@ position = Vector2(1, 2)
 scale = Vector2(1.5, 1.5)
 metadata/_edit_lock_ = true
 
-[node name="CharacterBody2D" parent="." unique_id=1040296762 instance=ExtResource("4_estr2")]
-position = Vector2(-66, -64)
+[node name="Flicker" parent="." unique_id=1040296762 instance=ExtResource("4_estr2")]

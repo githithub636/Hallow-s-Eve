@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bk2q1gn1xiahe" path="res://scenes/TestLight.tscn" id="1_jrq4m"]
 [ext_resource type="Texture2D" uid="uid://dp433qr4dbkv2" path="res://assets/flicker.png" id="1_l1kmf"]
+[ext_resource type="Script" uid="uid://ct7fmm0ss5fw0" path="res://Scripts/flicker.gd" id="1_vr1wa"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jrq4m"]
 atlas = ExtResource("1_l1kmf")
@@ -22,7 +23,8 @@ animations = [{
 radius = 5.0
 height = 12.0
 
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1040296762]
+[node name="Flicker" type="CharacterBody2D" unique_id=1040296762]
+script = ExtResource("1_vr1wa")
 
 [node name="PointLight2D" parent="." unique_id=891088532 instance=ExtResource("1_jrq4m")]
 position = Vector2(0, 2)

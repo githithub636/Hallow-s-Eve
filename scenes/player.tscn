@@ -1,36 +1,7 @@
 [gd_scene format=3 uid="uid://cahhh3s0abf1e"]
 
 [ext_resource type="Texture2D" uid="uid://dhuru2741i7ga" path="res://assets/Teru.png" id="1_3vyb7"]
-
-[sub_resource type="GDScript" id="GDScript_r6nbv"]
-resource_name = "player_script"
-script/source = "extends CharacterBody2D
-
-var direction: Vector2 =  Vector2.ZERO
-
-@export var speed: float = 150
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	direction = Vector2.ZERO
-	
-	direction.x = Input.get_axis(\"left\",\"right\")
-	direction.y = Input.get_axis(\"up\",\"down\")
-	if direction != Vector2.ZERO:
-		direction = direction.normalized()
-	
-	if Input.is_action_pressed(\"shift\"):
-		speed = 200
-	else:
-		speed = 150
-	
-	velocity = direction * speed
-	move_and_slide()
-"
+[ext_resource type="Script" uid="uid://brts1djq3mnpe" path="res://Scripts/player.gd" id="1_g2els"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g2els"]
 atlas = ExtResource("1_3vyb7")
@@ -51,10 +22,10 @@ animations = [{
 size = Vector2(5, 14)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_te1vi"]
-radius = 31.06445
+radius = 28.01785
 
 [node name="Player" type="CharacterBody2D" unique_id=706871279]
-script = SubResource("GDScript_r6nbv")
+script = ExtResource("1_g2els")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1014868409]
 sprite_frames = SubResource("SpriteFrames_te1vi")
