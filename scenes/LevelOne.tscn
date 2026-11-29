@@ -1,9 +1,8 @@
 [gd_scene format=4 uid="uid://cfranl1vcc5bm"]
 
 [ext_resource type="Texture2D" uid="uid://sn1h68uvii6q" path="res://assets/All free tiles.png" id="1_ay06k"]
-[ext_resource type="PackedScene" uid="uid://cahhh3s0abf1e" path="res://scenes/Player.tscn" id="2_yyuy5"]
+[ext_resource type="PackedScene" uid="uid://cahhh3s0abf1e" path="res://scenes/player.tscn" id="2_yyuy5"]
 [ext_resource type="PackedScene" uid="uid://bk2q1gn1xiahe" path="res://scenes/TestLight.tscn" id="3_dpppr"]
-[ext_resource type="PackedScene" uid="uid://bx7v57sqtd700" path="res://scenes/Flicker.tscn" id="4_estr2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cwf6x"]
 texture = ExtResource("1_ay06k")
@@ -297,9 +296,13 @@ metadata/_edit_lock_ = true
 
 [node name="PointLight2D" parent="Player" unique_id=891088532 instance=ExtResource("3_dpppr")]
 position = Vector2(1, 2)
-scale = Vector2(1.5, 1.5)
+scale = Vector2(0.5, 0.5)
+offset = Vector2(0, -75)
 metadata/_edit_lock_ = true
+<<<<<<< HEAD
 
 [node name="Flicker" parent="." unique_id=1040296762 node_paths=PackedStringArray("player") instance=ExtResource("4_estr2")]
 position = Vector2(-86, 2)
 player = NodePath("../Player")
+=======
+>>>>>>> parent of fbb80e7 (Set up follow area for candel-min)
