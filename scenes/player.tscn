@@ -22,7 +22,7 @@ animations = [{
 size = Vector2(5, 14)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_te1vi"]
-radius = 28.01785
+radius = 36.0
 
 [node name="Player" type="CharacterBody2D" unique_id=706871279]
 script = ExtResource("1_g2els")
@@ -38,5 +38,5 @@ shape = SubResource("RectangleShape2D_u342j")
 [node name="Area2D" type="Area2D" parent="." unique_id=144146597]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1011238516]
-position = Vector2(0, 42)
+position = Vector2(0, 49)
 shape = SubResource("CircleShape2D_te1vi")

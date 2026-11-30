@@ -19,19 +19,36 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_weoee"]
-radius = 5.0
-height = 12.0
+[sub_resource type="CircleShape2D" id="CircleShape2D_estr2"]
+radius = 3.0
 
 [node name="Flicker" type="CharacterBody2D" unique_id=1040296762]
 script = ExtResource("1_vr1wa")
 
 [node name="PointLight2D" parent="." unique_id=891088532 instance=ExtResource("1_jrq4m")]
+show_behind_parent = true
 position = Vector2(0, 2)
+shadow_enabled = false
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1081911324]
 sprite_frames = SubResource("SpriteFrames_p6idv")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=393820877]
 position = Vector2(0, 2)
-shape = SubResource("CapsuleShape2D_weoee")
+shape = SubResource("CircleShape2D_estr2")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=2141060923]
+path_desired_distance = 3.0
+target_desired_distance = 3.0
+path_postprocessing = 1
+avoidance_enabled = true
+radius = 4.0
+max_neighbors = 500
+max_speed = 150.0
+
+[node name="Timer" type="Timer" parent="." unique_id=1754303027]
+wait_time = 0.25
+autostart = true
+
+[connection signal="velocity_computed" from="NavigationAgent2D" to="." method="_on_navigation_agent_2d_velocity_computed"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
