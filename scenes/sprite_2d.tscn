@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dku8t1sqsrlw4"]
+
+[ext_resource type="Texture2D" uid="uid://f1uvid8v5eb6" path="res://assets/shadow.png" id="1_h2p1k"]
+[ext_resource type="Script" uid="uid://widcq0vov4f6" path="res://scripts/sprite_2d.gd" id="1_k8p51"]
+[ext_resource type="Texture2D" uid="uid://dp433qr4dbkv2" path="res://assets/flicker.png" id="2_k8p51"]
+
+[node name="Node2D" type="Node2D" unique_id=676087155]
+script = ExtResource("1_k8p51")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=424420373]
+position = Vector2(0, 1)
+texture = ExtResource("1_h2p1k")
+offset = Vector2(0, -1)
+
+[node name="Pikmin" type="Sprite2D" parent="." unique_id=423044443]
+position = Vector2(0, -1)
+texture = ExtResource("2_k8p51")
+offset = Vector2(0, -1)

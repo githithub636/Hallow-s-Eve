@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://cfranl1vcc5bm"]
 
+[ext_resource type="PackedScene" uid="uid://dku8t1sqsrlw4" path="res://scenes/sprite_2d.tscn" id="1_8671u"]
 [ext_resource type="Texture2D" uid="uid://sn1h68uvii6q" path="res://assets/All free tiles.png" id="1_ay06k"]
 [ext_resource type="PackedScene" uid="uid://cahhh3s0abf1e" path="res://scenes/Player.tscn" id="2_yyuy5"]
 [ext_resource type="PackedScene" uid="uid://bk2q1gn1xiahe" path="res://scenes/TestLight.tscn" id="3_dpppr"]
@@ -283,6 +284,7 @@ agent_radius = 5.0
 [node name="LevelOne" type="Node2D" unique_id=442073225]
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=408836139]
+visible = false
 color = Color(0, 0, 0, 1)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1340005186]
@@ -293,13 +295,14 @@ tile_map_data = PackedByteArray("AAD//wAAAAAcAAkAAAD/////AAAcAAkAAAAAAP//AAAeAAk
 tile_set = SubResource("TileSet_1ckt5")
 
 [node name="Player" parent="." unique_id=706871279 instance=ExtResource("2_yyuy5")]
-position = Vector2(-42, -76)
+y_sort_enabled = true
+position = Vector2(-51, -78)
 collision_layer = 2
 collision_mask = 2
 speed = 125.0
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=919742485]
-zoom = Vector2(4, 4)
+zoom = Vector2(2, 2)
 position_smoothing_enabled = true
 metadata/_edit_lock_ = true
 
@@ -308,96 +311,53 @@ position = Vector2(1, 2)
 scale = Vector2(1.5, 1.5)
 metadata/_edit_lock_ = true
 
+[node name="Flicker" parent="." unique_id=1040296762 instance=ExtResource("4_estr2")]
+position = Vector2(75, 45)
+
+[node name="Flicker2" parent="." unique_id=800707941 instance=ExtResource("4_estr2")]
+visible = false
+position = Vector2(67, -88)
+
+[node name="Flicker3" parent="." unique_id=1815714703 instance=ExtResource("4_estr2")]
+visible = false
+position = Vector2(-86, 51)
+
+[node name="Flicker4" parent="." unique_id=520298555 instance=ExtResource("4_estr2")]
+visible = false
+position = Vector2(-100, -50)
+
+[node name="Flicker5" parent="." unique_id=125587964 instance=ExtResource("4_estr2")]
+visible = false
+position = Vector2(-33, -39)
+
+[node name="Flicker6" parent="." unique_id=528217100 instance=ExtResource("4_estr2")]
+visible = false
+position = Vector2(-72, -5)
+
+[node name="Flicker7" parent="." unique_id=172722388 instance=ExtResource("4_estr2")]
+visible = false
+position = Vector2(-36, 21)
+
+[node name="Flicker8" parent="." unique_id=706962574 instance=ExtResource("4_estr2")]
+visible = false
+position = Vector2(-80, 37)
+
+[node name="Flicker9" parent="." unique_id=858544110 instance=ExtResource("4_estr2")]
+visible = false
+position = Vector2(38, -40)
+
+[node name="Flicker10" parent="." unique_id=1592492319 instance=ExtResource("4_estr2")]
+visible = false
+position = Vector2(5, -75)
+
+[node name="PointLight2D" parent="." unique_id=1205070080 instance=ExtResource("3_dpppr")]
+position = Vector2(52, -37)
+
+[node name="Sprite2D" parent="." unique_id=423044443 instance=ExtResource("1_8671u")]
+visible = false
+position = Vector2(-172, -44)
+time_mult = 25.0
+
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=581936793]
 navigation_polygon = SubResource("NavigationPolygon_estr2")
 metadata/_edit_lock_ = true
-
-[node name="Flicker" parent="." unique_id=1040296762 instance=ExtResource("4_estr2")]
-position = Vector2(75, 45)
-speed = 150.0
-
-[node name="Flicker2" parent="." unique_id=800707941 instance=ExtResource("4_estr2")]
-position = Vector2(67, -87)
-speed = 150.0
-
-[node name="Flicker3" parent="." unique_id=1815714703 instance=ExtResource("4_estr2")]
-position = Vector2(-86, 51)
-speed = 150.0
-
-[node name="Flicker4" parent="." unique_id=520298555 instance=ExtResource("4_estr2")]
-position = Vector2(-100, -50)
-speed = 150.0
-
-[node name="Flicker5" parent="." unique_id=125587964 instance=ExtResource("4_estr2")]
-position = Vector2(-33, -39)
-speed = 150.0
-
-[node name="Flicker6" parent="." unique_id=528217100 instance=ExtResource("4_estr2")]
-position = Vector2(-72, -5)
-speed = 150.0
-
-[node name="Flicker7" parent="." unique_id=172722388 instance=ExtResource("4_estr2")]
-position = Vector2(-36, 21)
-speed = 150.0
-
-[node name="Flicker8" parent="." unique_id=706962574 instance=ExtResource("4_estr2")]
-position = Vector2(-80, 37)
-speed = 150.0
-
-[node name="Flicker9" parent="." unique_id=858544110 instance=ExtResource("4_estr2")]
-position = Vector2(38, -40)
-speed = 150.0
-
-[node name="Flicker10" parent="." unique_id=1592492319 instance=ExtResource("4_estr2")]
-position = Vector2(5, -75)
-speed = 150.0
-
-[node name="Flicker11" parent="." unique_id=648144839 instance=ExtResource("4_estr2")]
-visible = false
-position = Vector2(-6, -73)
-speed = 150.0
-
-[node name="Flicker12" parent="." unique_id=948926112 instance=ExtResource("4_estr2")]
-visible = false
-position = Vector2(29, -54)
-speed = 150.0
-
-[node name="Flicker13" parent="." unique_id=2065843860 instance=ExtResource("4_estr2")]
-visible = false
-position = Vector2(29, 14)
-speed = 150.0
-
-[node name="Flicker14" parent="." unique_id=2101859086 instance=ExtResource("4_estr2")]
-visible = false
-position = Vector2(-13, -36)
-speed = 150.0
-
-[node name="Flicker15" parent="." unique_id=47381697 instance=ExtResource("4_estr2")]
-visible = false
-position = Vector2(-29, -1)
-speed = 150.0
-
-[node name="Flicker16" parent="." unique_id=223714857 instance=ExtResource("4_estr2")]
-visible = false
-position = Vector2(0, 31)
-speed = 150.0
-
-[node name="Flicker17" parent="." unique_id=746737980 instance=ExtResource("4_estr2")]
-visible = false
-position = Vector2(16, -25)
-speed = 150.0
-
-[node name="Flicker18" parent="." unique_id=627095972 instance=ExtResource("4_estr2")]
-visible = false
-position = Vector2(61, -38)
-speed = 150.0
-
-[node name="Flicker19" parent="." unique_id=374472827 instance=ExtResource("4_estr2")]
-visible = false
-position = Vector2(-37, 35)
-speed = 150.0
-
-[node name="Flicker20" parent="." unique_id=321769333 instance=ExtResource("4_estr2")]
-visible = false
-position = Vector2(70, -3)
-speed = 150.0

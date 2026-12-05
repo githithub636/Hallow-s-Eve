@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cahhh3s0abf1e"]
 
 [ext_resource type="Texture2D" uid="uid://dhuru2741i7ga" path="res://assets/Teru.png" id="1_3vyb7"]
-[ext_resource type="Script" uid="uid://brts1djq3mnpe" path="res://Scripts/player.gd" id="1_g2els"]
+[ext_resource type="Script" uid="uid://brts1djq3mnpe" path="res://scripts/player.gd" id="1_g2els"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g2els"]
 atlas = ExtResource("1_3vyb7")
@@ -24,6 +24,9 @@ size = Vector2(5, 14)
 [sub_resource type="CircleShape2D" id="CircleShape2D_te1vi"]
 radius = 36.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_1ckt5"]
+radius = 100.0
+
 [node name="Player" type="CharacterBody2D" unique_id=706871279]
 script = ExtResource("1_g2els")
 
@@ -40,3 +43,8 @@ shape = SubResource("RectangleShape2D_u342j")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1011238516]
 position = Vector2(0, 49)
 shape = SubResource("CircleShape2D_te1vi")
+
+[node name="Area2D2" type="Area2D" parent="." unique_id=555548258]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=1456328743]
+shape = SubResource("CircleShape2D_1ckt5")
