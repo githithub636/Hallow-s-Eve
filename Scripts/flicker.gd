@@ -42,12 +42,12 @@ func _process(delta: float) -> void:
 	
 	
 func _physics_process(delta: float) -> void:
-	if !$NavigationAgent2D.is_target_reached():
-		var nav_point_direction = to_local($NavigationAgent2D.get_next_path_position()).normalized()
-		var new_velocity = nav_point_direction * speed
-		$NavigationAgent2D.set_velocity(new_velocity)
-		
-		move_and_slide()
+	#if !$NavigationAgent2D.is_target_reached():
+		#var nav_point_direction = to_local($NavigationAgent2D.get_next_path_position()).normalized()
+		#var new_velocity = nav_point_direction * speed
+		#$NavigationAgent2D.set_velocity(new_velocity)
+		#
+		#move_and_slide()
 		pass
 
 
