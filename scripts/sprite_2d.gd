@@ -41,7 +41,7 @@ func _process(delta):
 		z_axis = initial_speed * sin(deg_to_rad(throw_angle_degrees)) * time - 0.5 * gravity * pow(time, 2)
 		
 		# If has not touched the ground yet
-		if z_axis > 0:
+		if z_axis >= 0:
 			var x_axis: float = initial_speed * cos(deg_to_rad(throw_angle_degrees)) * time
 			global_position = initial_position + throw_direction * x_axis ## Move everything along the 'x-axis'
 			

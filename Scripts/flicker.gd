@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
-@onready var movezone = $"../../Player/Area2D/CollisionShape2D"
-@onready var player = $"../../Player"
+@onready var movezone = $"../Player/Area2D/CollisionShape2D"
+@onready var player = $"../Player"
 @onready var flicker = $".."
 
 @export var speed: float = 200.0
@@ -45,7 +45,7 @@ func _physics_process(delta: float) -> void:
 		#var nav_point_direction = to_local($NavigationAgent2D.get_next_path_position()).normalized()
 		#var new_velocity = nav_point_direction * speed
 		#$NavigationAgent2D.set_velocity(new_velocity)
-		#
+		
 		#move_and_slide()
 		pass
 
@@ -77,7 +77,8 @@ func throw():
 			var x_axis: float = initial_speed * cos(deg_to_rad(throw_angle_degrees)) * time
 			global_position = initial_position + throw_direction * x_axis ## Move everything along the 'x-axis'
 			
-			#⓿_⓿ FIX ME I AM BROKEN!!!!!!		$".".position.y = -z_axis # Move only the projectile along the y axis based on the simulated z-axis
+			$AnimatedSprite2D.position.y = -z_axis # Move only the projectile along the y axis based on the simulated z-axis
+			#$Shadow.position.y = -z_axis # Move only the projectile along the y axis based on the simulated z-axis
 	
 func LaunchProjectile(initial_pos: Vector2, direction: Vector2, desired_distance: float, desired_angle_deg: float):
 	initial_position = initial_pos

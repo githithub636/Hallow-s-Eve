@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://f1uvid8v5eb6" path="res://assets/shadow.png" id="1_4ykwg"]
 [ext_resource type="PackedScene" uid="uid://bk2q1gn1xiahe" path="res://scenes/TestLight.tscn" id="1_jrq4m"]
 [ext_resource type="Texture2D" uid="uid://dp433qr4dbkv2" path="res://assets/flicker.png" id="1_l1kmf"]
-[ext_resource type="Script" uid="uid://ct7fmm0ss5fw0" path="res://scripts/flicker.gd" id="1_vr1wa"]
+[ext_resource type="Script" uid="uid://ct7fmm0ss5fw0" path="res://Scripts/flicker.gd" id="1_vr1wa"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jrq4m"]
 atlas = ExtResource("1_l1kmf")
@@ -23,28 +23,27 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_estr2"]
 radius = 3.0
 
-[node name="Flicker" type="Node2D" unique_id=1679488171]
-
-[node name="Shadow" type="Sprite2D" parent="." unique_id=413985526]
-position = Vector2(0, 2)
-texture = ExtResource("1_4ykwg")
-
-[node name="FlickerBody" type="CharacterBody2D" parent="." unique_id=1040296762]
+[node name="FlickerBody" type="CharacterBody2D" unique_id=1040296762]
 script = ExtResource("1_vr1wa")
 
-[node name="PointLight2D" parent="FlickerBody" unique_id=891088532 instance=ExtResource("1_jrq4m")]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1081911324]
+z_as_relative = false
+sprite_frames = SubResource("SpriteFrames_p6idv")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=413985526]
+texture = ExtResource("1_4ykwg")
+offset = Vector2(0, 1)
+
+[node name="PointLight2D" parent="." unique_id=891088532 instance=ExtResource("1_jrq4m")]
 show_behind_parent = true
 position = Vector2(0, 2)
 shadow_enabled = false
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="FlickerBody" unique_id=1081911324]
-sprite_frames = SubResource("SpriteFrames_p6idv")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="FlickerBody" unique_id=393820877]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=393820877]
 position = Vector2(0, 2)
 shape = SubResource("CircleShape2D_estr2")
 
-[node name="NavigationAgent2D" type="NavigationAgent2D" parent="FlickerBody" unique_id=2141060923]
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=2141060923]
 path_desired_distance = 3.0
 target_desired_distance = 3.0
 path_postprocessing = 1
@@ -53,9 +52,9 @@ radius = 3.4
 max_neighbors = 500
 max_speed = 150.0
 
-[node name="Timer" type="Timer" parent="FlickerBody" unique_id=1754303027]
+[node name="Timer" type="Timer" parent="." unique_id=1754303027]
 wait_time = 0.25
 autostart = true
 
-[connection signal="velocity_computed" from="FlickerBody/NavigationAgent2D" to="FlickerBody" method="_on_navigation_agent_2d_velocity_computed"]
-[connection signal="timeout" from="FlickerBody/Timer" to="FlickerBody" method="_on_timer_timeout"]
+[connection signal="velocity_computed" from="NavigationAgent2D" to="." method="_on_navigation_agent_2d_velocity_computed"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
