@@ -40,13 +40,14 @@ func _process(delta: float) -> void:
 	get_throw_variable(delta)
 	throw()
 	
+	
 func _physics_process(delta: float) -> void:
-	#if !$NavigationAgent2D.is_target_reached():
-		#var nav_point_direction = to_local($NavigationAgent2D.get_next_path_position()).normalized()
-		#var new_velocity = nav_point_direction * speed
-		#$NavigationAgent2D.set_velocity(new_velocity)
+	if !$NavigationAgent2D.is_target_reached():
+		var nav_point_direction = to_local($NavigationAgent2D.get_next_path_position()).normalized()
+		var new_velocity = nav_point_direction * speed
+		$NavigationAgent2D.set_velocity(new_velocity)
 		
-		#move_and_slide()
+		move_and_slide()
 		pass
 
 
@@ -79,6 +80,10 @@ func throw():
 			
 			$AnimatedSprite2D.position.y = -z_axis # Move only the projectile along the y axis based on the simulated z-axis
 			#$Shadow.position.y = -z_axis # Move only the projectile along the y axis based on the simulated z-axis
+			
+		if z_axis < 0:
+			$Shadow.position = $AnimatedSprite2D.position - Vector2(0,-1)
+			
 	
 func LaunchProjectile(initial_pos: Vector2, direction: Vector2, desired_distance: float, desired_angle_deg: float):
 	initial_position = initial_pos
@@ -95,3 +100,4 @@ func LaunchProjectile(initial_pos: Vector2, direction: Vector2, desired_distance
 	
 	z_axis = 0
 	is_launch = true
+	remove_from_group("flickers")
