@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dku8t1sqsrlw4" path="res://scenes/sprite_2d.tscn" id="1_8671u"]
 [ext_resource type="Texture2D" uid="uid://sn1h68uvii6q" path="res://assets/All free tiles.png" id="1_ay06k"]
-[ext_resource type="PackedScene" uid="uid://cahhh3s0abf1e" path="res://scenes/Player.tscn" id="2_yyuy5"]
+[ext_resource type="PackedScene" uid="uid://cahhh3s0abf1e" path="res://scenes/player.tscn" id="2_yyuy5"]
 [ext_resource type="PackedScene" uid="uid://bk2q1gn1xiahe" path="res://scenes/TestLight.tscn" id="3_dpppr"]
 [ext_resource type="PackedScene" uid="uid://bx7v57sqtd700" path="res://scenes/Flicker.tscn" id="4_estr2"]
 
@@ -284,7 +284,6 @@ agent_radius = 5.0
 [node name="LevelOne" type="Node2D" unique_id=442073225]
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=408836139]
-visible = false
 color = Color(0, 0, 0, 1)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1340005186]

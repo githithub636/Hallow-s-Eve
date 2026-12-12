@@ -67,9 +67,6 @@ func get_throw_variable(delta):
 	time += delta * time_mult
 
 func throw():
-	if Input.is_action_just_pressed("shift"):
-		LaunchProjectile(player.position, mouse_l, distance, 60)
-		
 	if is_launch:
 		z_axis = initial_speed * sin(deg_to_rad(throw_angle_degrees)) * time - 0.5 * gravity * pow(time, 2)
 		
@@ -79,7 +76,7 @@ func throw():
 			global_position = initial_position + throw_direction * x_axis ## Move everything along the 'x-axis'
 			
 			$AnimatedSprite2D.position.y = -z_axis # Move only the projectile along the y axis based on the simulated z-axis
-			#$Shadow.position.y = -z_axis # Move only the projectile along the y axis based on the simulated z-axis
+			$PointLight2D.position.y = -z_axis
 			
 		if z_axis < 0:
 			$Shadow.position = $AnimatedSprite2D.position - Vector2(0,-1)
@@ -100,4 +97,4 @@ func LaunchProjectile(initial_pos: Vector2, direction: Vector2, desired_distance
 	
 	z_axis = 0
 	is_launch = true
-	remove_from_group("flickers")
+	#remove_from_group("flickers")

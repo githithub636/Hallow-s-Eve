@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://f1uvid8v5eb6" path="res://assets/shadow.png" id="1_4ykwg"]
 [ext_resource type="PackedScene" uid="uid://bk2q1gn1xiahe" path="res://scenes/TestLight.tscn" id="1_jrq4m"]
 [ext_resource type="Texture2D" uid="uid://dp433qr4dbkv2" path="res://assets/flicker.png" id="1_l1kmf"]
-[ext_resource type="Script" uid="uid://ct7fmm0ss5fw0" path="res://scripts/flicker.gd" id="1_vr1wa"]
+[ext_resource type="Script" uid="uid://ct7fmm0ss5fw0" path="res://Scripts/flicker.gd" id="1_vr1wa"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jrq4m"]
 atlas = ExtResource("1_l1kmf")
@@ -26,13 +26,13 @@ radius = 3.0
 [node name="FlickerBody" type="CharacterBody2D" unique_id=1040296762]
 script = ExtResource("1_vr1wa")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1081911324]
-z_as_relative = false
-sprite_frames = SubResource("SpriteFrames_p6idv")
-
 [node name="Shadow" type="Sprite2D" parent="." unique_id=413985526]
 texture = ExtResource("1_4ykwg")
 offset = Vector2(0, 1)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1081911324]
+z_as_relative = false
+sprite_frames = SubResource("SpriteFrames_p6idv")
 
 [node name="PointLight2D" parent="." unique_id=891088532 instance=ExtResource("1_jrq4m")]
 show_behind_parent = true
